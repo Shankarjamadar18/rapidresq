@@ -4,15 +4,5 @@
   "private": true,
   "description": "RapidResQ - Intelligent Emergency Response & Incident Management Platform",
   "author": "Shankar Jamadar",
-  "license": "MIT",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "scripts": {
-    "dev": "echo \"Run app specific dev commands\"",
-    "build": "echo \"Build all applications\"",
-    "lint": "echo \"Lint all applications\"",
-    "format": "echo \"Format project\""
-  }
+  "license": "MIT"
 }
