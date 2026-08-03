@@ -43,4 +43,23 @@ export class AuthController {
       });
     }
   }
+
+  // 👇 Here is where the new me() method goes 👇
+  async me(req: any, res: Response) {
+    try {
+      const result = await authService.me(req.user._id);
+
+      return res.status(200).json({
+        success: true,
+        data: result,
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Failed";
+
+      return res.status(404).json({
+        success: false,
+        message,
+      });
+    }
+  }
 }

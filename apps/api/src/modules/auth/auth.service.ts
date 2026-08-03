@@ -74,4 +74,25 @@ export class AuthService {
       },
     };
   }
+
+  // 👇 Here is where the new me() method goes 👇
+  async me(userId: string) {
+    const user = await this.userRepository.findById(userId);
+
+    if (!user) {
+      throw new Error("User not found");
+    }
+
+    return {
+      id: user._id,
+      fullName: user.fullName,
+      email: user.email,
+      phone: user.phone,
+      role: user.role,
+      profileImage: user.profileImage,
+      isVerified: user.isVerified,
+      isActive: user.isActive,
+      createdAt: user.createdAt,
+    };
+  }
 }
