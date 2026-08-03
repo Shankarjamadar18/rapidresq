@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 
+import routes from './routes';
 
 const app = express();
 
@@ -28,4 +29,5 @@ app.get('/api/v1/health', (req, res) => {
   });
 });
 
+app.use('/api/v1', routes);
 export default app;
