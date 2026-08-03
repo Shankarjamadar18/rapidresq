@@ -5,6 +5,8 @@ import morgan from 'morgan';
 
 import routes from './routes';
 
+import { authorize } from "./middleware/authorize.middleware";
+
 import { authenticate } from "./middleware/auth.middleware";
 
 const app = express();
@@ -36,11 +38,34 @@ app.get(
   (req: any, res) => {
     res.json({
       success: true,
-      message: "Protected route accessed successfully",
+      message: "Profile accessed successfully",
       user: req.user,
     });
   }
 );
 
+app.get(
+  "/api/v1/admin",
+  authenticate,
+  authorize("admin"),
+  (req: any, res) => {
+    res.json({
+      success: true,
+      message: "Welcome Admin",
+    });
+  }
+);
+
+app.get(
+  "/api/v1/responder",
+  authenticate,
+  authorize("admin", "responder"),
+  (req: any, res) => {
+    res.json({
+      success: true,
+      message: "Responder Dashboard",
+    });
+  }
+);
 app.use('/api/v1', routes);
 export default app;
