@@ -1,5 +1,6 @@
 import { Schema, model } from 'mongoose';
 import { IUser, UserRole } from './user.types';
+import { hashPassword } from '../../utils/password';
 
 const userSchema = new Schema<IUser>(
   {
@@ -57,4 +58,16 @@ const userSchema = new Schema<IUser>(
   }
 );
 
+
+userSchema.pre('save', async function (next) {
+  if (!this.isModified('password')) {
+    return next();
+  }
+
+  this.password = await hashPassword(this.password);
+
+  next();
+});
+
 export const User = model<IUser>('User', userSchema);
+
