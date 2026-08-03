@@ -5,6 +5,8 @@ import morgan from 'morgan';
 
 import routes from './routes';
 
+import { authenticate } from "./middleware/auth.middleware";
+
 const app = express();
 
 // Security middleware
@@ -28,6 +30,17 @@ app.get('/api/v1/health', (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+app.get(
+  "/api/v1/profile",
+  authenticate,
+  (req: any, res) => {
+    res.json({
+      success: true,
+      message: "Protected route accessed successfully",
+      user: req.user,
+    });
+  }
+);
 
 app.use('/api/v1', routes);
 export default app;
