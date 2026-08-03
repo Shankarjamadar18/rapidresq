@@ -357,3 +357,116 @@ Future versions
 | Incidents | 🚧 Planned |
 | Responders | 🚧 Planned |
 | Notifications | 🚧 Planned |
+
+# Authentication APIs
+
+---
+
+## Register User
+
+POST /api/v1/auth/register
+
+### Request
+
+```json
+{
+  "fullName": "Shankar Jamadar",
+  "email": "shankar@example.com",
+  "phone": "9876543210",
+  "password": "mypassword123"
+}
+```
+
+### Success
+
+201 Created
+
+```json
+{
+  "success": true,
+  "message": "User registered successfully",
+  "data": {
+    "token": "...",
+    "user": {}
+  }
+}
+```
+
+---
+
+## Login
+
+POST /api/v1/auth/login
+
+### Request
+
+```json
+{
+  "email": "shankar@example.com",
+  "password": "mypassword123"
+}
+```
+
+### Success
+
+200 OK
+
+```json
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "token": "...",
+    "user": {}
+  }
+}
+```
+
+---
+
+## Get Current User
+
+GET /api/v1/auth/me
+
+### Header
+
+Authorization
+
+```
+Bearer <JWT_TOKEN>
+```
+
+### Success
+
+200 OK
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "...",
+    "email": "...",
+    "role": "citizen"
+  }
+}
+```
+
+### Errors
+
+401 Unauthorized
+
+```json
+{
+  "success": false,
+  "message": "Invalid or expired token"
+}
+```
+
+403 Forbidden
+
+```json
+{
+  "success": false,
+  "message": "Forbidden"
+}
+```

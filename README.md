@@ -215,3 +215,143 @@ GitHub: https://github.com/Shankarjamadar18
 **Current Version:** `v0.1.0`
 
 **Status:** 🚧 Under Active Development
+
+
+
+
+
+
+# RapidResQ
+
+RapidResQ is an Intelligent Emergency Response & Incident Management Platform designed to connect citizens, responders, hospitals, police, and disaster management authorities through a secure real-time system.
+
+---
+
+## Current Version
+
+**v0.2.0**
+
+---
+
+## Tech Stack
+
+### Backend
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB
+- Mongoose
+
+### Security
+- JWT Authentication
+- BCrypt Password Hashing
+- Helmet
+- CORS
+
+### Validation
+- Zod
+
+### Logging
+- Pino
+- Morgan
+
+---
+
+## Project Structure
+
+```
+apps/
+ └── api/
+      ├── src/
+      │    ├── core/
+      │    ├── middleware/
+      │    ├── modules/
+      │    │      ├── auth/
+      │    │      ├── users/
+      │    │      ├── emergency/
+      │    │      ├── responders/
+      │    │      ├── services/
+      │    │      └── notifications/
+      │    ├── routes/
+      │    └── utils/
+      └── package.json
+```
+
+---
+
+## Features Completed
+
+### Backend Foundation
+
+- Express Server
+- MongoDB Connection
+- Environment Validation
+- Logger
+- Health Check API
+- Modular Architecture
+
+### Authentication
+
+- User Registration
+- User Login
+- BCrypt Password Hashing
+- JWT Authentication
+- Protected Routes
+- Role Based Authorization
+- Profile Endpoint
+
+---
+
+## Available APIs
+
+| Method | Endpoint |
+|----------|----------------------|
+| GET | /api/v1/health |
+| POST | /api/v1/auth/register |
+| POST | /api/v1/auth/login |
+| GET | /api/v1/auth/me |
+
+---
+
+## Documentation
+
+```
+docs/
+```
+
+contains
+
+- PRD
+- SRS
+- SAD
+- DDD
+- API Specification
+- Milestones
+
+---
+
+## Current Progress
+
+Backend Foundation ✅
+
+Authentication Module ✅
+
+Emergency Module ⏳
+
+Responder Module ⏳
+
+Real-time Socket.IO ⏳
+
+Maps Integration ⏳
+
+Deployment ⏳
+
+---
+
+## Version
+
+Current Tag
+
+```
+v0.2.0
+```
