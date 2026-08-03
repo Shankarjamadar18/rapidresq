@@ -1,7 +1,7 @@
 import { Router } from "express";
 
 const router = Router();
-console.log("✅ emergency.routes.ts loaded");
+//console.log("✅ emergency.routes.ts loaded");
 
 router.get("/", (req, res) => {
   res.json({

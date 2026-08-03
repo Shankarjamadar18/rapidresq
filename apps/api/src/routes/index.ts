@@ -11,6 +11,6 @@ router.use('/users', userRoutes);
 router.use('/auth', authRoutes);
 router.use("/emergency", emergencyRoutes);
 
-console.log("✅ Routes Loaded");
+//console.log("✅ Routes Loaded");
 
 export default router;
