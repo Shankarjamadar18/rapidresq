@@ -5,11 +5,14 @@ import {
   connectDatabase,
   disconnectDatabase,
 } from "./core/database/mongodb";
+import { generateToken, verifyToken } from "./utils/jwt";
 
 const PORT = env.PORT;
 
 const startServer = async () => {
   await connectDatabase();
+
+ 
 
   const server = app.listen(PORT, () => {
     logger.info(
