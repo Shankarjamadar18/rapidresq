@@ -23,7 +23,7 @@ app.get("/api/v1/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
-
+console.log("✅ app.ts loaded");
 app.use("/api/v1", routes);
 
 export default app;

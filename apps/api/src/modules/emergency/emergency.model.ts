@@ -1,41 +1,90 @@
-import { Document, Types } from "mongoose";
+import { Schema, model } from "mongoose";
+import { IEmergency } from "./emergency.types";
 
-export type EmergencyStatus =
-  | "pending"
-  | "accepted"
-  | "in_progress"
-  | "resolved"
-  | "cancelled";
+const emergencySchema = new Schema<IEmergency>(
+  {
+    title: {
+      type: String,
+      required: true,
+      trim: true,
+    },
 
-export type EmergencyCategory =
-  | "medical"
-  | "fire"
-  | "crime"
-  | "accident"
-  | "flood"
-  | "other";
+    description: {
+      type: String,
+      required: true,
+      trim: true,
+    },
 
-export interface IEmergency extends Document {
-  title: string;
-  description: string;
+    category: {
+      type: String,
+      enum: [
+        "medical",
+        "fire",
+        "crime",
+        "accident",
+        "flood",
+        "other",
+      ],
+      required: true,
+    },
 
-  category: EmergencyCategory;
+    status: {
+      type: String,
+      enum: [
+        "pending",
+        "accepted",
+        "in_progress",
+        "resolved",
+        "cancelled",
+      ],
+      default: "pending",
+    },
 
-  status: EmergencyStatus;
+    priority: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 5,
+    },
 
-  priority: number;
+    reportedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
 
-  reportedBy: Types.ObjectId;
+    assignedResponder: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+    },
 
-  assignedResponder?: Types.ObjectId;
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        required: true,
+      },
+      coordinates: {
+        type: [Number],
+        required: true,
+      },
+    },
 
-  location: {
-    type: "Point";
-    coordinates: [number, number];
-  };
+    images: {
+      type: [String],
+      default: [],
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
-  images: string[];
+emergencySchema.index({
+  location: "2dsphere",
+});
 
-  createdAt: Date;
-  updatedAt: Date;
-}
+export const Emergency = model<IEmergency>(
+  "Emergency",
+  emergencySchema
+);

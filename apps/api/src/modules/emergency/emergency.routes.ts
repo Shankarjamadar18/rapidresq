@@ -1,13 +1,29 @@
 import { Router } from "express";
+import { EmergencyController } from "./emergency.controller";
+import { authenticate } from "../../middleware/auth.middleware";
+import { validate } from "../../middleware/validate";
+import { createEmergencySchema } from "./emergency.validation";
 
 const router = Router();
-//console.log("✅ emergency.routes.ts loaded");
+const controller = new EmergencyController();
 
-router.get("/", (req, res) => {
-  res.json({
-    success: true,
-    message: "Emergency module is ready",
-  });
-});
+router.post(
+  "/",
+  authenticate,
+  validate(createEmergencySchema),
+  controller.create.bind(controller)
+);
+
+router.get(
+  "/",
+  authenticate,
+  controller.getAll.bind(controller)
+);
+
+router.get(
+  "/:id",
+  authenticate,
+  controller.getById.bind(controller)
+);
 
 export default router;

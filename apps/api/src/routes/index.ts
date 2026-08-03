@@ -12,5 +12,6 @@ router.use('/auth', authRoutes);
 router.use("/emergency", emergencyRoutes);
 
 //console.log("✅ Routes Loaded");
+console.log("✅ routes/index.ts loaded");
 
 export default router;
