@@ -1,5 +1,5 @@
-import { Request, Response } from 'express';
-import { AuthService } from './auth.service';
+import { Request, Response } from "express";
+import { AuthService } from "./auth.service";
 
 const authService = new AuthService();
 
@@ -10,12 +10,12 @@ export class AuthController {
 
       return res.status(201).json({
         success: true,
-        message: 'User registered successfully',
+        message: "User registered successfully",
         data: result,
       });
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Registration failed';
+        error instanceof Error ? error.message : "Registration failed";
 
       return res.status(400).json({
         success: false,
@@ -25,9 +25,22 @@ export class AuthController {
   }
 
   async login(req: Request, res: Response) {
-    return res.status(200).json({
-      success: true,
-      message: 'Login endpoint coming soon',
-    });
+    try {
+      const result = await authService.login(req.body);
+
+      return res.status(200).json({
+        success: true,
+        message: "Login successful",
+        data: result,
+      });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Invalid email or password";
+
+      return res.status(401).json({
+        success: false,
+        message,
+      });
+    }
   }
 }

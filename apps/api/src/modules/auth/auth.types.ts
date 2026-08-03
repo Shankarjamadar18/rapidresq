@@ -5,7 +5,7 @@ export interface RegisterUserDto {
   password: string;
 }
 
-export interface LoginUserDto {
+export interface LoginDto {
   email: string;
   password: string;
 }
