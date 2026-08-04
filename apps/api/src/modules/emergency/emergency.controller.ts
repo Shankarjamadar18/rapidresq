@@ -4,6 +4,70 @@ import { EmergencyService } from "./emergency.service";
 const service = new EmergencyService();
 
 export class EmergencyController {
+
+  async getByStatus(req: Request, res: Response) {
+  try {
+    const emergencies = await service.getByStatus(
+      req.params.status
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: emergencies,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Failed to fetch emergencies";
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+
+  async nearby(req: Request, res: Response) {
+  try {
+    const lng = Number(req.query.lng);
+    const lat = Number(req.query.lat);
+    const radius = Number(req.query.radius);
+
+    if (
+      Number.isNaN(lng) ||
+      Number.isNaN(lat) ||
+      Number.isNaN(radius)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid coordinates",
+      });
+    }
+
+    const emergencies = await service.nearby(
+      lng,
+      lat,
+      radius
+    );
+
+    return res.status(200).json({
+      success: true,
+      data: emergencies,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Failed to fetch nearby emergencies";
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+
   async create(req: any, res: Response) {
     try {
       const emergency = await service.createEmergency({
@@ -137,4 +201,70 @@ export class EmergencyController {
       });
     }
   }
+  async updateStatus(req: Request, res: Response) {
+  try {
+    const emergency = await service.updateStatus(
+      req.params.id,
+      req.body.status
+    );
+
+    if (!emergency) {
+      return res.status(404).json({
+        success: false,
+        message: "Emergency not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Emergency status updated successfully",
+      data: emergency,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Failed to update status";
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+
+async assignResponder(req: Request, res: Response) {
+  try {
+    const emergency = await service.assignResponder(
+      req.params.id,
+      req.body.responderId
+    );
+
+    if (!emergency) {
+      return res.status(404).json({
+        success: false,
+        message: "Emergency not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Responder assigned successfully",
+      data: emergency,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Failed to assign responder";
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+
+
+
 }

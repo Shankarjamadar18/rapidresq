@@ -24,4 +24,50 @@ export class EmergencyRepository {
   async delete(id: string) {
     return Emergency.findByIdAndDelete(id);
   }
+
+  async updateStatus(id: string, status: string) {
+    return Emergency.findByIdAndUpdate(
+      id,
+      { status },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+  }
+
+  async assignResponder(id: string, responderId: string) {
+    return Emergency.findByIdAndUpdate(
+      id,
+      { assignedResponder: responderId },
+      {
+        new: true,
+        runValidators: true,
+      }
+    );
+  }
+
+  async nearby(
+    lng: number,
+    lat: number,
+    radius: number
+  ) {
+    return Emergency.find({
+      location: {
+        $near: {
+          $geometry: {
+            type: "Point",
+            coordinates: [lng, lat],
+          },
+          $maxDistance: radius,
+        },
+      },
+    });
+  }
+async findByStatus(status: string) {
+  return Emergency.find({ status }).sort({
+    createdAt: -1,
+  });
+}
+
 }
