@@ -5,6 +5,27 @@ const service = new EmergencyService();
 
 export class EmergencyController {
 
+  async stats(req: Request, res: Response) {
+  try {
+    const stats = await service.getStats();
+
+    return res.status(200).json({
+      success: true,
+      data: stats,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Failed to fetch statistics";
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+
   async getByStatus(req: Request, res: Response) {
   try {
     const emergencies = await service.getByStatus(

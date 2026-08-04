@@ -69,5 +69,32 @@ async findByStatus(status: string) {
     createdAt: -1,
   });
 }
+async getStats() {
+  const total = await Emergency.countDocuments();
+
+  const pending = await Emergency.countDocuments({
+    status: "pending",
+  });
+
+  const accepted = await Emergency.countDocuments({
+    status: "accepted",
+  });
+
+  const resolved = await Emergency.countDocuments({
+    status: "resolved",
+  });
+
+  const rejected = await Emergency.countDocuments({
+    status: "rejected",
+  });
+
+  return {
+    total,
+    pending,
+    accepted,
+    resolved,
+    rejected,
+  };
+}
 
 }

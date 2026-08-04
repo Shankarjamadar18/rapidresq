@@ -35,6 +35,10 @@ export class EmergencyService {
   return this.repository.findByStatus(status);
 }
 
+  async getStats() {
+  return this.repository.getStats();
+}
+
   async nearby(
     lng: number,
     lat: number,

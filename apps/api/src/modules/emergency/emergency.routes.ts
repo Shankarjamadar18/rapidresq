@@ -37,6 +37,12 @@ router.get(
 );
 
 router.get(
+  "/stats",
+  authenticate,
+  controller.stats.bind(controller)
+);
+
+router.get(
   "/:id",
   authenticate,
   controller.getById.bind(controller)
