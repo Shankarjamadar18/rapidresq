@@ -13,4 +13,11 @@ export class EmergencyRepository {
   async findAll() {
     return Emergency.find().sort({ createdAt: -1 });
   }
+
+  async update(id: string, data: Partial<IEmergency>) {
+    return Emergency.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true,
+    });
+  }
 }

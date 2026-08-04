@@ -14,4 +14,8 @@ export class EmergencyService {
   async getAllEmergencies() {
     return this.repository.findAll();
   }
+
+  async updateEmergency(id: string, data: any) {
+    return this.repository.update(id, data);
+  }
 }

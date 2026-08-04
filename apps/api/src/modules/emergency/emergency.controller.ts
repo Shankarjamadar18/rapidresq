@@ -79,4 +79,20 @@ export class EmergencyController {
       });
     }
   }
+  async update(req: Request, res: Response) {
+  console.log("===== UPDATE METHOD =====");
+  console.log(service);
+  console.log(typeof service.updateEmergency);
+
+  return res.json({
+    test: true,
+  });
 }
+
+
+
+
+
+
+}
+

@@ -3,6 +3,9 @@ import { EmergencyController } from "./emergency.controller";
 import { authenticate } from "../../middleware/auth.middleware";
 import { validate } from "../../middleware/validate";
 import { createEmergencySchema } from "./emergency.validation";
+import {
+  updateEmergencySchema,
+} from "./emergency.validation";
 
 const router = Router();
 const controller = new EmergencyController();
@@ -11,19 +14,18 @@ router.post(
   "/",
   authenticate,
   validate(createEmergencySchema),
-  controller.create.bind(controller)
+  controller.create
 );
 
-router.get(
-  "/",
-  authenticate,
-  controller.getAll.bind(controller)
-);
-
-router.get(
+router.patch(
   "/:id",
   authenticate,
-  controller.getById.bind(controller)
+  validate(updateEmergencySchema),
+  controller.update.bind(controller)
 );
+
+router.get("/", authenticate, controller.getAll);
+
+router.get("/:id", authenticate, controller.getById);
 
 export default router;
