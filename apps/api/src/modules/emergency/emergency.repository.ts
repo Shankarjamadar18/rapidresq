@@ -20,4 +20,8 @@ export class EmergencyRepository {
       runValidators: true,
     });
   }
+
+  async delete(id: string) {
+    return Emergency.findByIdAndDelete(id);
+  }
 }

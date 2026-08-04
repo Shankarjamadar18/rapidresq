@@ -2,8 +2,8 @@ import { Router } from "express";
 import { EmergencyController } from "./emergency.controller";
 import { authenticate } from "../../middleware/auth.middleware";
 import { validate } from "../../middleware/validate";
-import { createEmergencySchema } from "./emergency.validation";
 import {
+  createEmergencySchema,
   updateEmergencySchema,
 } from "./emergency.validation";
 
@@ -14,7 +14,19 @@ router.post(
   "/",
   authenticate,
   validate(createEmergencySchema),
-  controller.create
+  controller.create.bind(controller)
+);
+
+router.get(
+  "/",
+  authenticate,
+  controller.getAll.bind(controller)
+);
+
+router.get(
+  "/:id",
+  authenticate,
+  controller.getById.bind(controller)
 );
 
 router.patch(
@@ -24,8 +36,10 @@ router.patch(
   controller.update.bind(controller)
 );
 
-router.get("/", authenticate, controller.getAll);
-
-router.get("/:id", authenticate, controller.getById);
+router.delete(
+  "/:id",
+  authenticate,
+  controller.delete.bind(controller)
+);
 
 export default router;

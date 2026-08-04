@@ -18,4 +18,8 @@ export class EmergencyService {
   async updateEmergency(id: string, data: any) {
     return this.repository.update(id, data);
   }
+
+  async deleteEmergency(id: string) {
+    return this.repository.delete(id);
+  }
 }
