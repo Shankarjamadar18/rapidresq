@@ -1,7 +1,9 @@
 import { EmergencyRepository } from "./emergency.repository";
+import { ResponderRepository } from "../responders/responder.repository";
 
 export class EmergencyService {
   private repository = new EmergencyRepository();
+  private responderRepository = new ResponderRepository();
 
   async createEmergency(data: any) {
     return this.repository.create(data);
@@ -31,19 +33,64 @@ export class EmergencyService {
     return this.repository.assignResponder(id, responderId);
   }
 
-  async getByStatus(status: string) {
-  return this.repository.findByStatus(status);
-}
-
-  async getStats() {
-  return this.repository.getStats();
-}
-
-  async nearby(
+  async findNearby(
     lng: number,
     lat: number,
     radius: number
   ) {
-    return this.repository.nearby(lng, lat, radius);
+    return this.repository.findNearby(
+      lng,
+      lat,
+      radius
+    );
+  }
+
+  async getStats() {
+    return this.repository.getStats();
+  }
+
+  // ===============================
+  // RR-302.06
+  // ===============================
+  async assignNearestResponder(emergencyId: string) {
+    // 1. Find emergency
+    const emergency = await this.repository.findById(emergencyId);
+
+    if (!emergency) {
+      throw new Error("Emergency not found");
+    }
+
+    const [lng, lat] = emergency.location.coordinates;
+
+    // 2. Find nearest available responder
+    const responder =
+      await this.responderRepository.findNearestResponder(
+        lng,
+        lat
+      );
+
+    if (!responder) {
+      throw new Error("No available responder found");
+    }
+
+    // 3. Assign responder to emergency
+    const updatedEmergency =
+      await this.repository.assignResponder(
+        emergencyId,
+        responder._id.toString()
+      );
+
+    // 4. Mark responder busy
+    // 4. Mark responder busy
+const updatedResponder =
+  await this.responderRepository.updateAvailability(
+    responder._id.toString(),
+    "busy"
+  );
+
+return {
+  emergency: updatedEmergency,
+  responder: updatedResponder,
+};
   }
 }

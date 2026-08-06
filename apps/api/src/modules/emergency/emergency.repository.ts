@@ -64,6 +64,9 @@ export class EmergencyRepository {
       },
     });
   }
+  
+
+
 async findByStatus(status: string) {
   return Emergency.find({ status }).sort({
     createdAt: -1,

@@ -42,6 +42,12 @@ router.get(
   controller.stats.bind(controller)
 );
 
+router.post(
+  "/:id/auto-assign",
+  authenticate,
+  controller.autoAssign.bind(controller)
+);
+
 router.get(
   "/:id",
   authenticate,

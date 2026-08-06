@@ -20,4 +20,41 @@ export class ResponderService {
       availability
     );
   }
+
+  async updateLocation(
+    id: string,
+    latitude: number,
+    longitude: number
+  ) {
+    return this.repository.updateLocation(
+      id,
+      latitude,
+      longitude
+    );
+  }
+
+  async findNearby(
+    longitude: number,
+    latitude: number,
+    radius: number
+  ) {
+    return this.repository.findNearby(
+      longitude,
+      latitude,
+      radius
+    );
+  }
+
+  // ✅ NEW
+  async findNearestResponder(
+    longitude: number,
+    latitude: number,
+    radius = 10000
+  ) {
+    return this.repository.findNearestResponder(
+      longitude,
+      latitude,
+      radius
+    );
+  }
 }

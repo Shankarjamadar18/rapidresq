@@ -5,11 +5,23 @@ export const validate =
   (schema: AnyZodObject) =>
   (req: Request, res: Response, next: NextFunction): void => {
     try {
-      schema.parse({
+      const validated = schema.parse({
         body: req.body,
         query: req.query,
         params: req.params,
-      });
+      }) as any;
+
+      if (validated?.body) {
+        req.body = validated.body;
+      }
+
+      if (validated?.query) {
+        req.query = validated.query;
+      }
+
+      if (validated?.params) {
+        req.params = validated.params;
+      }
 
       next();
     } catch (error) {

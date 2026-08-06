@@ -5,6 +5,32 @@ const service = new EmergencyService();
 
 export class EmergencyController {
 
+  async autoAssign(req: Request, res: Response) {
+  try {
+    const result = await service.assignNearestResponder(
+      req.params.id
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Nearest responder assigned successfully",
+      data: result,
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Failed to assign responder";
+
+    return res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+}
+
+
+
   async stats(req: Request, res: Response) {
   try {
     const stats = await service.getStats();

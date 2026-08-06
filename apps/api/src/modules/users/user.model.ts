@@ -1,6 +1,6 @@
-import { Schema, model } from 'mongoose';
-import { IUser, UserRole } from './user.types';
-import { hashPassword } from '../../utils/password';
+import { Schema, model } from "mongoose";
+import { IUser, UserRole } from "./user.types";
+import { hashPassword } from "../../utils/password";
 
 const userSchema = new Schema<IUser>(
   {
@@ -40,7 +40,7 @@ const userSchema = new Schema<IUser>(
 
     profileImage: {
       type: String,
-      default: '',
+      default: "",
     },
 
     isVerified: {
@@ -52,15 +52,39 @@ const userSchema = new Schema<IUser>(
       type: Boolean,
       default: true,
     },
+
+    availability: {
+      type: String,
+      enum: ["available", "busy", "offline"],
+      default: "offline",
+    },
+
+    // ✅ NEW
+    location: {
+      type: {
+        type: String,
+        enum: ["Point"],
+        default: "Point",
+      },
+
+      coordinates: {
+        type: [Number],
+        default: [0, 0],
+      },
+    },
   },
   {
     timestamps: true,
   }
 );
 
+// ✅ NEW
+userSchema.index({
+  location: "2dsphere",
+});
 
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) {
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) {
     return next();
   }
 
@@ -69,5 +93,4 @@ userSchema.pre('save', async function (next) {
   next();
 });
 
-export const User = model<IUser>('User', userSchema);
-
+export const User = model<IUser>("User", userSchema);
