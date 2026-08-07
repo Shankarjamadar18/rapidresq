@@ -35,7 +35,7 @@ export const updateStatusSchema = z.object({
       "pending",
       "accepted",
       "in_progress",
-      "resolved",
+      "completed",
       "cancelled",
     ]),
   }),

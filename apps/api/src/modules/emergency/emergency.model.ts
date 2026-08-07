@@ -29,16 +29,16 @@ const emergencySchema = new Schema<IEmergency>(
     },
 
     status: {
-      type: String,
-      enum: [
-        "pending",
-        "accepted",
-        "in_progress",
-        "resolved",
-        "cancelled",
-      ],
-      default: "pending",
-    },
+  type: String,
+  enum: [
+    "pending",
+    "accepted",
+    "in_progress",
+    "completed",
+    "cancelled",
+  ],
+  default: "pending",
+},
 
     priority: {
       type: Number,
@@ -57,6 +57,9 @@ const emergencySchema = new Schema<IEmergency>(
       type: Schema.Types.ObjectId,
       ref: "User",
     },
+    completedAt: {
+  type: Date,
+  },
 
     location: {
       type: {

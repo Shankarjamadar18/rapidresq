@@ -1,65 +1,62 @@
 import { Request, Response } from "express";
 import { AuthService } from "./auth.service";
+import { asyncHandler } from "../../middleware/asyncHandler";
 
 const authService = new AuthService();
 
 export class AuthController {
-  async register(req: Request, res: Response) {
-    try {
-      const result = await authService.register(req.body);
-
-      return res.status(201).json({
-        success: true,
-        message: "User registered successfully",
-        data: result,
-      });
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Registration failed";
-
-      return res.status(400).json({
-        success: false,
-        message,
-      });
+  private handleRequest<T>(
+    res: Response,
+    executor: () => Promise<T>,
+    options: {
+      successStatus: number;
+      successMessage?: string;
+      errorStatus: number;
+      errorMessage: string;
     }
+  ) {
+    return executor()
+      .then((data) =>
+        res.status(options.successStatus).json({
+          success: true,
+          ...(options.successMessage ? { message: options.successMessage } : {}),
+          data,
+        })
+      )
+      .catch((error) => {
+        const message =
+          error instanceof Error ? error.message : options.errorMessage;
+
+        return res.status(options.errorStatus).json({
+          success: false,
+          message,
+        });
+      });
   }
 
-  async login(req: Request, res: Response) {
-    try {
-      const result = await authService.login(req.body);
+  register = asyncHandler(async (req: Request, res: Response) => {
+    return this.handleRequest(res, () => authService.register(req.body), {
+      successStatus: 201,
+      successMessage: "User registered successfully",
+      errorStatus: 400,
+      errorMessage: "Registration failed",
+    });
+  });
 
-      return res.status(200).json({
-        success: true,
-        message: "Login successful",
-        data: result,
-      });
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Invalid email or password";
+  login = asyncHandler(async (req: Request, res: Response) => {
+    return this.handleRequest(res, () => authService.login(req.body), {
+      successStatus: 200,
+      successMessage: "Login successful",
+      errorStatus: 401,
+      errorMessage: "Invalid email or password",
+    });
+  });
 
-      return res.status(401).json({
-        success: false,
-        message,
-      });
-    }
-  }
-
-  // 👇 Here is where the new me() method goes 👇
-  async me(req: any, res: Response) {
-    try {
-      const result = await authService.me(req.user._id);
-
-      return res.status(200).json({
-        success: true,
-        data: result,
-      });
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Failed";
-
-      return res.status(404).json({
-        success: false,
-        message,
-      });
-    }
-  }
+  me = asyncHandler(async (req: any, res: Response) => {
+    return this.handleRequest(res, () => authService.me(req.user._id), {
+      successStatus: 200,
+      errorStatus: 404,
+      errorMessage: "Failed",
+    });
+  });
 }

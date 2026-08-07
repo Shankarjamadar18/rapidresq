@@ -1,357 +1,449 @@
 # 🚨 RapidResQ
 
-> **Intelligent Emergency Response & Incident Management Platform**
+<div align="center">
 
-RapidResQ is a full-stack emergency response platform designed to help citizens report emergencies quickly and enable emergency responders to manage incidents efficiently through real-time location tracking, maps, and live communication.
+# Intelligent Emergency Response & Incident Management Platform
 
----
+A scalable, secure, and modular emergency response platform that enables citizens to report emergencies, responders to manage incidents, and administrators to monitor the entire emergency lifecycle through analytics and real-time operations.
 
-## 📖 Project Overview
+![Version](https://img.shields.io/badge/version-v1.0.0--backend-blue)
+![Node.js](https://img.shields.io/badge/Node.js-20+-green)
+![Express](https://img.shields.io/badge/Express-4.x-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)
+![MongoDB](https://img.shields.io/badge/MongoDB-8.x-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
-RapidResQ aims to reduce emergency response time by providing:
-
-- 📍 Real-time incident reporting
-- 🗺️ Interactive maps
-- 🚑 Emergency responder management
-- 🔔 Live notifications
-- 📊 Admin analytics dashboard
-- 🔒 Secure authentication & role-based access
+</div>
 
 ---
 
-## ✨ Features
+# 📖 Overview
 
-### Current Features (v0.1.0)
+RapidResQ is a modern emergency response platform built to reduce emergency response time through intelligent incident management.
 
-- ✅ Monorepo project structure
-- ✅ Express.js backend
-- ✅ TypeScript configuration
-- ✅ Environment validation
-- ✅ MongoDB integration
-- ✅ Pino logger
-- ✅ Health Check API
-- ✅ Professional documentation
+The platform enables:
 
-### Planned Features
+- 🚨 Citizens to report emergencies
+- 🚑 Responders to receive and manage assignments
+- 👨‍💼 Administrators to monitor emergencies in real time
+- 📊 Analytics for operational insights
+- 🔔 Notification and emergency timeline tracking
 
-- 🔐 User Authentication
-- 🚨 Incident Reporting
-- 📍 Live Maps
-- 📡 Socket.IO Real-Time Updates
-- 👮 Emergency Responder Dashboard
-- 📊 Admin Dashboard
-- 📈 Analytics & Reports
-- 🔔 Push Notifications
+The backend follows a modular layered architecture and is designed for scalability, maintainability, and production readiness.
 
 ---
 
-## 🛠️ Tech Stack
+# ✨ Features
 
-### Frontend
+## 🔐 Authentication & Authorization
 
-- React Native
-- TypeScript
+- User Registration
+- User Login
+- JWT Authentication
+- BCrypt Password Hashing
+- Protected Routes
+- Role-Based Access Control (Admin, Citizen, Responder)
+- Current User Profile
 
-### Backend
+---
+
+## 🚨 Emergency Management
+
+- Create Emergency
+- Get Emergency Details
+- Update Emergency
+- Delete Emergency
+- Emergency Status Management
+- Priority Management
+- Search & Filtering
+- Nearby Emergency Search
+- CSV Export
+- Auto Assign Nearest Responder
+
+---
+
+## 🚑 Responder Management
+
+- Manage Responders
+- Update Availability
+- Update Live Location
+- Find Nearby Responders
+- Automatic Assignment
+
+---
+
+## 📜 Emergency Timeline
+
+Automatic timeline generation for every emergency lifecycle.
+
+Supported events:
+
+- Created
+- Assigned
+- Accepted
+- Started
+- Completed
+- Cancelled
+- Rejected
+
+---
+
+## 🔔 Notification System
+
+- Assignment Notifications
+- Acceptance Notifications
+- Completion Notifications
+- Read Notifications
+- Mark All as Read
+
+---
+
+## 📊 Dashboard & Analytics
+
+Administrative dashboard provides:
+
+- Total Emergencies
+- Emergency Status Statistics
+- Category Analytics
+- Monthly Reports
+- Recent Emergencies
+- Responder Statistics
+- User Statistics
+
+---
+
+## 📄 Documentation
+
+- Swagger/OpenAPI
+- Architecture Documents
+- API Specification
+- SRS
+- PRD
+- Database Design
+
+---
+
+# 🏗️ System Architecture
+
+RapidResQ follows a layered architecture.
+
+```text
+               Client Applications
+        (Web Dashboard / Mobile App)
+                    │
+                    ▼
+             Express REST API
+                    │
+        ┌───────────┴───────────┐
+        │                       │
+ Controllers               Middleware
+        │
+        ▼
+ Services (Business Logic)
+        │
+        ▼
+Repositories (Database Layer)
+        │
+        ▼
+      MongoDB
+```
+
+---
+
+# 🛠️ Technology Stack
+
+## Backend
 
 - Node.js
 - Express.js
 - TypeScript
 
-### Database
+## Database
 
 - MongoDB
 - Mongoose
 
-### Real-Time
-
-- Socket.IO
-
-### Authentication
+## Authentication
 
 - JWT
-- bcrypt
+- BCrypt
 
-### Validation
+## Validation
 
 - Zod
 
-### Logging
+## Logging
 
 - Pino
+- Morgan
 
-### Maps
+## Documentation
 
-- Google Maps API / Mapbox
+- Swagger (OpenAPI)
+
+## Security
+
+- Helmet
+- CORS
 
 ---
 
-## 📂 Project Structure
+# 📁 Project Structure
 
 ```text
 rapidresq/
-│
+
 ├── apps/
-│   ├── api/
-│   └── mobile/
-│
-├── packages/
+│   └── api/
+│       ├── src/
+│       │   ├── core/
+│       │   ├── middleware/
+│       │   ├── modules/
+│       │   │   ├── auth/
+│       │   │   ├── dashboard/
+│       │   │   ├── emergency/
+│       │   │   ├── notifications/
+│       │   │   ├── responders/
+│       │   │   ├── timeline/
+│       │   │   └── users/
+│       │   ├── routes/
+│       │   └── utils/
+│       └── package.json
 │
 ├── docs/
 │   ├── api/
 │   ├── architecture/
 │   ├── database/
-│   ├── deployment/
-│   ├── diagrams/
 │   ├── milestones/
 │   ├── prd/
 │   ├── srs/
-│   └── decisions/
+│   └── deployment/
 │
-├── README.md
 ├── LICENSE
-└── package.json
+└── README.md
 ```
 
 ---
 
-## 🏗️ Documentation
+# 🚀 Getting Started
 
-| Document | Location |
-|----------|----------|
-| Product Requirements Document | `docs/prd/PRD.md` |
-| Software Requirements Specification | `docs/srs/SRS.md` |
-| System Architecture Document | `docs/architecture/SAD.md` |
-| Database Design Document | `docs/database/DDD.md` |
-| API Specification | `docs/api/API_SPEC.md` |
-| Milestones | `docs/milestones/` |
-
----
-
-## 🚀 Getting Started
-
-### Clone Repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/Shankarjamadar18/rapidresq.git
 ```
 
-### Install Dependencies
+---
+
+## Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Start Backend
+---
+
+## Backend Setup
 
 ```bash
 cd apps/api
+
 npm install
+
 npm run dev
 ```
 
-Backend will run at:
+---
 
-```text
-http://localhost:5000
-```
+## Environment Variables
 
-Health Check:
+Create `.env`
 
-```text
-GET /api/v1/health
+```env
+PORT=5000
+
+NODE_ENV=development
+
+MONGODB_URI=mongodb://localhost:27017/rapidresq
+
+JWT_SECRET=your_secret_key
+
+JWT_EXPIRES_IN=7d
 ```
 
 ---
 
-## 📅 Roadmap
+# 📘 API Documentation
 
-### Version 0.1.0
+Swagger UI
 
-- Backend Foundation
-- Documentation
-- MongoDB Integration
+```
+http://localhost:5000/api-docs
+```
 
-### Version 0.2.0
+---
 
-- Authentication
-- JWT
+# 📌 Major API Modules
+
+## Authentication
+
+- Register
+- Login
+- Current User
+
+---
+
+## Emergency
+
+- CRUD Operations
+- Status Management
+- Auto Assignment
+- CSV Export
+- Nearby Search
+
+---
+
+## Responders
+
+- CRUD
+- Location Updates
+- Availability Updates
+- Nearby Search
+
+---
+
+## Timeline
+
+- Emergency Timeline
+- Event History
+
+---
+
+## Notifications
+
+- Get Notifications
+- Mark as Read
+- Mark All as Read
+
+---
+
+## Dashboard
+
+- Dashboard Summary
+- Analytics
+
+---
+
+# 📊 Backend Progress
+
+| Module | Status |
+|---------|--------|
+| Authentication | ✅ |
+| Emergency Management | ✅ |
+| Responders | ✅ |
+| Timeline | ✅ |
+| Notifications | ✅ |
+| Dashboard | ✅ |
+| Analytics | ✅ |
+| CSV Export | ✅ |
+| Swagger Documentation | ✅ |
+| Global Error Handling | ✅ |
+| Logging | ✅ |
+
+---
+
+# 📚 Documentation
+
+| Document | Location |
+|----------|----------|
+| PRD | docs/prd/ |
+| SRS | docs/srs/ |
+| SAD | docs/architecture/ |
+| Database Design | docs/database/ |
+| API Specification | docs/api/ |
+| Milestones | docs/milestones/ |
+
+---
+
+# 🔒 Security
+
+- JWT Authentication
+- BCrypt Password Hashing
+- Helmet
+- CORS
+- Input Validation (Zod)
+- Protected Routes
 - Role-Based Access Control
 
-### Version 0.3.0
+---
 
-- Incident Management
+# 🗺️ Roadmap
 
-### Version 0.4.0
+## Backend
 
-- Maps Integration
+- [x] Authentication
+- [x] Emergency Management
+- [x] Responders
+- [x] Timeline
+- [x] Notifications
+- [x] Dashboard
+- [x] Analytics
+- [x] CSV Export
+- [x] Swagger Documentation
 
-### Version 0.5.0
+## Frontend
 
-- Real-Time Communication
-
-### Version 1.0.0
-
-- Production Release
+- [ ] React Admin Dashboard
+- [ ] React Native Mobile App
+- [ ] Real-Time Socket.IO
+- [ ] Google Maps Integration
+- [ ] Deployment
 
 ---
 
-## 📜 License
+# 📈 Current Status
+
+**Backend Version**
+
+```
+v1.0.0
+```
+
+**Backend Status**
+
+> ✅ Feature Complete
+
+Frontend and deployment are the next milestones.
+
+---
+
+# 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome.
+
+Feel free to fork the repository and submit pull requests.
+
+---
+
+# 📄 License
 
 This project is licensed under the MIT License.
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Shankar Jamadar**
 
-GitHub: https://github.com/Shankarjamadar18
+Computer Science & Engineering Student
+
+GitHub:
+https://github.com/Shankarjamadar18
 
 ---
 
-## ⭐ Project Status
+<div align="center">
 
-**Current Version:** `v0.1.0`
+⭐ If you found this project useful, consider giving it a star.
 
-**Status:** 🚧 Under Active Development
-
-
-
-
-
-
-# RapidResQ
-
-RapidResQ is an Intelligent Emergency Response & Incident Management Platform designed to connect citizens, responders, hospitals, police, and disaster management authorities through a secure real-time system.
-
----
-
-## Current Version
-
-**v0.2.0**
-
----
-
-## Tech Stack
-
-### Backend
-- Node.js
-- Express.js
-- TypeScript
-- MongoDB
-- Mongoose
-
-### Security
-- JWT Authentication
-- BCrypt Password Hashing
-- Helmet
-- CORS
-
-### Validation
-- Zod
-
-### Logging
-- Pino
-- Morgan
-
----
-
-## Project Structure
-
-```
-apps/
- └── api/
-      ├── src/
-      │    ├── core/
-      │    ├── middleware/
-      │    ├── modules/
-      │    │      ├── auth/
-      │    │      ├── users/
-      │    │      ├── emergency/
-      │    │      ├── responders/
-      │    │      ├── services/
-      │    │      └── notifications/
-      │    ├── routes/
-      │    └── utils/
-      └── package.json
-```
-
----
-
-## Features Completed
-
-### Backend Foundation
-
-- Express Server
-- MongoDB Connection
-- Environment Validation
-- Logger
-- Health Check API
-- Modular Architecture
-
-### Authentication
-
-- User Registration
-- User Login
-- BCrypt Password Hashing
-- JWT Authentication
-- Protected Routes
-- Role Based Authorization
-- Profile Endpoint
-
----
-
-## Available APIs
-
-| Method | Endpoint |
-|----------|----------------------|
-| GET | /api/v1/health |
-| POST | /api/v1/auth/register |
-| POST | /api/v1/auth/login |
-| GET | /api/v1/auth/me |
-
----
-
-## Documentation
-
-```
-docs/
-```
-
-contains
-
-- PRD
-- SRS
-- SAD
-- DDD
-- API Specification
-- Milestones
-
----
-
-## Current Progress
-
-Backend Foundation ✅
-
-Authentication Module ✅
-
-Emergency Module ⏳
-
-Responder Module ⏳
-
-Real-time Socket.IO ⏳
-
-Maps Integration ⏳
-
-Deployment ⏳
-
----
-
-## Version
-
-Current Tag
-
-```
-v0.2.0
-```
+</div>
