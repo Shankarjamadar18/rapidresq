@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { EmergencyController } from "./emergency.controller";
 import { authenticate } from "../../middleware/auth.middleware";
+import { authorize } from "../../middleware/authorize.middleware";
 import { logger } from "../../core/logger/logger";
 import { validate } from "../../middleware/validate";
 import {
@@ -80,6 +81,7 @@ const controller = new EmergencyController();
 router.post(
   "/",
   authenticate,
+  authorize("citizen"),
   validate(createEmergencySchema),
   controller.create.bind(controller)
 );
@@ -257,7 +259,7 @@ router.get(
  *                 total: 12
  *                 open: 5
  *                 inProgress: 3
- *                 resolved: 4
+ *                 completed: 4
  *       401:
  *         description: Unauthorized
  *       500:
@@ -296,8 +298,10 @@ router.get(
  *               data:
  *                 emergency:
  *                   id: 66ab1234567890
+ *                   assignedResponder: 66cd9876543210
  *                 responder:
  *                   id: 66cd9876543210
+ *                   availability: busy
  *       401:
  *         description: Unauthorized
  *       404:
@@ -308,6 +312,7 @@ router.get(
 router.post(
   "/:id/auto-assign",
   authenticate,
+  authorize("admin"),
   controller.autoAssign.bind(controller)
 );
 
@@ -345,6 +350,7 @@ router.post(
 router.patch(
   "/:id/accept",
   authenticate,
+  authorize("responder"),
   controller.acceptEmergency.bind(controller)
 );
 
@@ -382,6 +388,7 @@ router.patch(
 router.patch(
   "/:id/start",
   authenticate,
+  authorize("responder"),
   controller.start.bind(controller)
 );
 
@@ -419,6 +426,7 @@ router.patch(
 router.patch(
   "/:id/reject",
   authenticate,
+  authorize("responder"),
   controller.rejectEmergency.bind(controller)
 );
 
@@ -456,6 +464,7 @@ router.patch(
 router.patch(
   "/:id/complete",
   authenticate,
+  authorize("responder"),
   controller.completeEmergency.bind(controller)
 );
 
@@ -623,6 +632,7 @@ router.get(
 router.patch(
   "/:id",
   authenticate,
+  authorize("admin"),
   validate(updateEmergencySchema),
   controller.update.bind(controller)
 );
@@ -675,6 +685,7 @@ router.patch(
 router.patch(
   "/:id/status",
   authenticate,
+  authorize("admin"),
   validate(updateStatusSchema),
   controller.updateStatus.bind(controller)
 );
@@ -715,18 +726,28 @@ router.patch(
  *             example:
  *               success: true
  *               message: Responder assigned successfully
+ *               data:
+ *                 emergency:
+ *                   id: 66ab1234567890
+ *                   assignedResponder: 66cd9876543210
+ *                 responder:
+ *                   id: 66cd9876543210
+ *                   availability: busy
  *       400:
  *         description: Validation failed
  *       401:
  *         description: Unauthorized
  *       404:
  *         description: Emergency or responder not found
+ *       409:
+ *         description: Emergency cannot be assigned or responder is unavailable
  *       500:
  *         description: Internal server error
  */
 router.patch(
   "/:id/assign",
   authenticate,
+  authorize("admin"),
   validate(assignResponderSchema),
   controller.assignResponder.bind(controller)
 );
@@ -765,6 +786,7 @@ router.patch(
 router.delete(
   "/:id",
   authenticate,
+  authorize("admin"),
   controller.delete.bind(controller)
 );
 logger.info("Emergency routes loaded");

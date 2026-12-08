@@ -20,9 +20,6 @@ export const registerSchema = z.object({
       .string()
       .min(6, "Password must contain at least 6 characters"),
 
-    role: z
-      .enum(["citizen", "responder", "admin"])
-      .optional(),
   }),
 });
 

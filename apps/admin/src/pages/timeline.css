@@ -1,0 +1,132 @@
+.timeline-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  justify-content: space-between;
+  padding: 16px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.timeline-emergency-input {
+  display: flex;
+  flex: 1;
+  min-width: 240px;
+  flex-direction: column;
+  gap: 6px;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.timeline-emergency-input input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.timeline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.timeline-event {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 0 0 20px;
+}
+
+.timeline-item:not(:last-child)::before {
+  position: absolute;
+  top: 14px;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: #dbeafe;
+  content: "";
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin-top: 4px;
+  border: 3px solid #bfdbfe;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.timeline-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.timeline-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timeline-item-header time,
+.timeline-actor {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.timeline-content p {
+  margin: 8px 0;
+  color: #374151;
+}
+
+.timeline-event-assigned,
+.timeline-event-accepted,
+.timeline-event-started {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.timeline-event-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.timeline-event-cancelled,
+.timeline-event-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 700px) {
+  .timeline-toolbar,
+  .timeline-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

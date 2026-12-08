@@ -38,6 +38,24 @@ const userSchema = new Schema<IUser>(
       required: true,
     },
 
+    responderApplicationStatus: {
+      type: String,
+      enum: ["pending", "approved", "rejected"],
+      default: undefined,
+    },
+
+    responderApplication: {
+      organization: { type: String, trim: true },
+      experienceYears: { type: Number, min: 0, max: 60 },
+      qualifications: { type: String, trim: true },
+      serviceArea: { type: String, trim: true },
+      motivation: { type: String, trim: true },
+      submittedAt: Date,
+      reviewedAt: Date,
+      reviewedBy: { type: Schema.Types.ObjectId, ref: "User" },
+      rejectionReason: { type: String, trim: true },
+    },
+
     profileImage: {
       type: String,
       default: "",
@@ -83,7 +101,7 @@ userSchema.index({
   location: "2dsphere",
 });
 
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function (this: IUser, next) {
   if (!this.isModified("password")) {
     return next();
   }

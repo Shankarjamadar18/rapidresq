@@ -1,449 +1,150 @@
-# 🚨 RapidResQ
+# RapidResQ — Intelligent Emergency Response & Incident Management Platform
 
-<div align="center">
+RapidResQ is a full-stack emergency response and incident management platform for citizens, responders, and administrators. It provides emergency reporting, responder assignment, lifecycle tracking, realtime updates, notifications, and operational visibility.
 
-# Intelligent Emergency Response & Incident Management Platform
+## Problem Statement
 
-A scalable, secure, and modular emergency response platform that enables citizens to report emergencies, responders to manage incidents, and administrators to monitor the entire emergency lifecycle through analytics and real-time operations.
+Emergency reporting and coordination can be fragmented, slow, and location-inaccurate. RapidResQ centralizes emergency reporting, responder assignment, status tracking, and operational visibility in one web platform.
 
-![Version](https://img.shields.io/badge/version-v1.0.0--backend-blue)
-![Node.js](https://img.shields.io/badge/Node.js-20+-green)
-![Express](https://img.shields.io/badge/Express-4.x-black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue)
-![MongoDB](https://img.shields.io/badge/MongoDB-8.x-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+## Objectives
 
-</div>
+- Enable citizens to report emergencies with location data.
+- Enable admins to triage, assign, and monitor emergencies.
+- Enable responders to accept, start, and complete assigned emergencies.
+- Preserve emergency history, timelines, and notifications.
+- Provide realtime operational updates through Socket.IO.
+- Display emergency and responder locations on Google Maps.
 
----
+## Key Features
 
-# 📖 Overview
+### Citizen
+- Registration and login.
+- Emergency reporting with category, description, priority, and GeoJSON location.
+- Emergency history and details.
+- Realtime status updates.
 
-RapidResQ is a modern emergency response platform built to reduce emergency response time through intelligent incident management.
+### Admin
+- Dashboard with emergency and responder summaries.
+- Emergency list, details, status updates, and timeline.
+- Manual and automatic responder assignment.
+- Responder application review and approval.
+- Responder availability management.
+- Notifications and export.
+- Google Maps with emergency and responder markers.
 
-The platform enables:
+### Responder
+- Assigned emergency list.
+- Accept, reject, start, and complete emergencies.
+- Availability and location update.
+- Realtime assignment updates.
 
-- 🚨 Citizens to report emergencies
-- 🚑 Responders to receive and manage assignments
-- 👨‍💼 Administrators to monitor emergencies in real time
-- 📊 Analytics for operational insights
-- 🔔 Notification and emergency timeline tracking
+## Technology Stack
 
-The backend follows a modular layered architecture and is designed for scalability, maintainability, and production readiness.
+- Monorepo
+- Backend: Node.js, Express, TypeScript
+- Frontend: React, TypeScript, Vite
+- Database: MongoDB, Mongoose
+- Authentication: JWT, bcrypt
+- Validation: Zod
+- Logging: Pino
+- Realtime: Socket.IO
+- Maps: Google Maps via `@vis.gl/react-google-maps`
+- API prefix: `/api/v1`
 
----
+## Architecture Overview
 
-# ✨ Features
+Backend uses layered modules: routes, controllers, services, repositories, models, validation, and types. Frontend is a React/Vite SPA with protected routes for Admin, Responder, and Citizen workspaces. MongoDB stores users, emergencies, notifications, and timeline events. Socket.IO delivers authenticated realtime events through server-derived rooms.
 
-## 🔐 Authentication & Authorization
+## Emergency Lifecycle
 
-- User Registration
-- User Login
-- JWT Authentication
-- BCrypt Password Hashing
-- Protected Routes
-- Role-Based Access Control (Admin, Citizen, Responder)
-- Current User Profile
+`pending -> accepted -> in_progress -> completed`
 
----
+Emergencies may also be `cancelled`. Assignment, rejection, completion, and cancellation update responder availability according to backend lifecycle rules.
 
-## 🚨 Emergency Management
+## Realtime and Notifications
 
-- Create Emergency
-- Get Emergency Details
-- Update Emergency
-- Delete Emergency
-- Emergency Status Management
-- Priority Management
-- Search & Filtering
-- Nearby Emergency Search
-- CSV Export
-- Auto Assign Nearest Responder
+Socket.IO authenticates clients with JWT and uses server-derived user/admin rooms. Emergency lifecycle events and responder location updates are delivered to authorized clients. Notifications are persisted in MongoDB and delivered through Socket.IO without exposing other users' data.
 
----
+## Google Maps Integration
 
-## 🚑 Responder Management
+The Admin dashboard uses `@vis.gl/react-google-maps` to display emergency and responder markers from existing API data. Marker details and filters are implemented. Live browser verification of all map interactions remains pending.
 
-- Manage Responders
-- Update Availability
-- Update Live Location
-- Find Nearby Responders
-- Automatic Assignment
-
----
-
-## 📜 Emergency Timeline
-
-Automatic timeline generation for every emergency lifecycle.
-
-Supported events:
-
-- Created
-- Assigned
-- Accepted
-- Started
-- Completed
-- Cancelled
-- Rejected
-
----
-
-## 🔔 Notification System
-
-- Assignment Notifications
-- Acceptance Notifications
-- Completion Notifications
-- Read Notifications
-- Mark All as Read
-
----
-
-## 📊 Dashboard & Analytics
-
-Administrative dashboard provides:
-
-- Total Emergencies
-- Emergency Status Statistics
-- Category Analytics
-- Monthly Reports
-- Recent Emergencies
-- Responder Statistics
-- User Statistics
-
----
-
-## 📄 Documentation
-
-- Swagger/OpenAPI
-- Architecture Documents
-- API Specification
-- SRS
-- PRD
-- Database Design
-
----
-
-# 🏗️ System Architecture
-
-RapidResQ follows a layered architecture.
+## Project Structure
 
 ```text
-               Client Applications
-        (Web Dashboard / Mobile App)
-                    │
-                    ▼
-             Express REST API
-                    │
-        ┌───────────┴───────────┐
-        │                       │
- Controllers               Middleware
-        │
-        ▼
- Services (Business Logic)
-        │
-        ▼
-Repositories (Database Layer)
-        │
-        ▼
-      MongoDB
+apps/
+  api/       Express + TypeScript backend
+  admin/     React + Vite frontend SPA
+docs/        Project documentation and milestones
 ```
 
----
+## Installation and Development
 
-# 🛠️ Technology Stack
-
-## Backend
-
-- Node.js
-- Express.js
-- TypeScript
-
-## Database
-
-- MongoDB
-- Mongoose
-
-## Authentication
-
-- JWT
-- BCrypt
-
-## Validation
-
-- Zod
-
-## Logging
-
-- Pino
-- Morgan
-
-## Documentation
-
-- Swagger (OpenAPI)
-
-## Security
-
-- Helmet
-- CORS
-
----
-
-# 📁 Project Structure
-
-```text
-rapidresq/
-
-├── apps/
-│   └── api/
-│       ├── src/
-│       │   ├── core/
-│       │   ├── middleware/
-│       │   ├── modules/
-│       │   │   ├── auth/
-│       │   │   ├── dashboard/
-│       │   │   ├── emergency/
-│       │   │   ├── notifications/
-│       │   │   ├── responders/
-│       │   │   ├── timeline/
-│       │   │   └── users/
-│       │   ├── routes/
-│       │   └── utils/
-│       └── package.json
-│
-├── docs/
-│   ├── api/
-│   ├── architecture/
-│   ├── database/
-│   ├── milestones/
-│   ├── prd/
-│   ├── srs/
-│   └── deployment/
-│
-├── LICENSE
-└── README.md
-```
-
----
-
-# 🚀 Getting Started
-
-## Clone Repository
-
-```bash
-git clone https://github.com/Shankarjamadar18/rapidresq.git
-```
-
----
-
-## Install Dependencies
-
-```bash
-npm install
-```
-
----
-
-## Backend Setup
+Backend:
 
 ```bash
 cd apps/api
-
 npm install
-
 npm run dev
 ```
 
----
+Frontend:
+
+```bash
+cd apps/admin
+npm install
+npm run dev
+```
+
+Default URLs:
+- Frontend: `http://localhost:5173`
+- API: `http://localhost:5000`
 
 ## Environment Variables
 
-Create `.env`
-
-```env
-PORT=5000
-
-NODE_ENV=development
-
-MONGODB_URI=mongodb://localhost:27017/rapidresq
-
-JWT_SECRET=your_secret_key
-
-JWT_EXPIRES_IN=7d
-```
-
----
-
-# 📘 API Documentation
-
-Swagger UI
-
-```
-http://localhost:5000/api-docs
-```
-
----
-
-# 📌 Major API Modules
-
-## Authentication
-
-- Register
-- Login
-- Current User
-
----
-
-## Emergency
-
-- CRUD Operations
-- Status Management
-- Auto Assignment
-- CSV Export
-- Nearby Search
-
----
-
-## Responders
-
-- CRUD
-- Location Updates
-- Availability Updates
-- Nearby Search
-
----
-
-## Timeline
-
-- Emergency Timeline
-- Event History
-
----
-
-## Notifications
-
-- Get Notifications
-- Mark as Read
-- Mark All as Read
-
----
-
-## Dashboard
-
-- Dashboard Summary
-- Analytics
-
----
-
-# 📊 Backend Progress
-
-| Module | Status |
-|---------|--------|
-| Authentication | ✅ |
-| Emergency Management | ✅ |
-| Responders | ✅ |
-| Timeline | ✅ |
-| Notifications | ✅ |
-| Dashboard | ✅ |
-| Analytics | ✅ |
-| CSV Export | ✅ |
-| Swagger Documentation | ✅ |
-| Global Error Handling | ✅ |
-| Logging | ✅ |
-
----
-
-# 📚 Documentation
-
-| Document | Location |
-|----------|----------|
-| PRD | docs/prd/ |
-| SRS | docs/srs/ |
-| SAD | docs/architecture/ |
-| Database Design | docs/database/ |
-| API Specification | docs/api/ |
-| Milestones | docs/milestones/ |
-
----
-
-# 🔒 Security
-
-- JWT Authentication
-- BCrypt Password Hashing
-- Helmet
-- CORS
-- Input Validation (Zod)
-- Protected Routes
-- Role-Based Access Control
-
----
-
-# 🗺️ Roadmap
-
-## Backend
-
-- [x] Authentication
-- [x] Emergency Management
-- [x] Responders
-- [x] Timeline
-- [x] Notifications
-- [x] Dashboard
-- [x] Analytics
-- [x] CSV Export
-- [x] Swagger Documentation
-
-## Frontend
-
-- [ ] React Admin Dashboard
-- [ ] React Native Mobile App
-- [ ] Real-Time Socket.IO
-- [ ] Google Maps Integration
-- [ ] Deployment
-
----
-
-# 📈 Current Status
-
-**Backend Version**
-
-```
-v1.0.0
-```
-
-**Backend Status**
-
-> ✅ Feature Complete
-
-Frontend and deployment are the next milestones.
-
----
-
-# 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome.
-
-Feel free to fork the repository and submit pull requests.
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-# 👨‍💻 Author
-
-**Shankar Jamadar**
-
-Computer Science & Engineering Student
-
-GitHub:
-https://github.com/Shankarjamadar18
-
----
-
-<div align="center">
-
-⭐ If you found this project useful, consider giving it a star.
-
-</div>
+Required variable names only:
+
+Backend:
+- `PORT`
+- `MONGODB_URI`
+- `JWT_SECRET`
+- `NODE_ENV`
+
+Frontend:
+- `VITE_API_BASE_URL`
+- `VITE_GOOGLE_MAPS_API_KEY`
+
+## API Overview
+
+All endpoints use the `/api/v1` prefix. Major modules include auth, emergency, responders, dashboard, notifications, and timeline. Authentication uses JWT bearer tokens. Backend authorization is authoritative.
+
+## Automated Testing
+
+Backend:
+- `npm run test:integration` — 25 passing integration/security tests against an isolated MongoDB database.
+- `npm run build` — TypeScript production build.
+- `npm run lint` — ESLint flat configuration.
+
+Frontend:
+- `npm run test` — 26 passing Vitest tests.
+- `npm run build` — TypeScript + Vite production build.
+- `npm run lint` — Oxlint.
+
+## Current Limitations
+
+- Browser end-to-end verification is incomplete.
+- Google Maps interactions are not fully browser-verified.
+- No mobile application.
+- No production deployment configuration.
+- No rate limiting or abuse protection yet.
+- Notification UI behavior needs browser verification.
+- Some Admin component-level tests are deferred due to component coupling.
+
+## Future Improvements
+
+- Browser E2E verification.
+- Additional frontend component tests.
+- Deployment and CI/CD configuration.
+- Rate limiting and production hardening.
+- Notification UI enhancements.
+- Advanced map interactions.

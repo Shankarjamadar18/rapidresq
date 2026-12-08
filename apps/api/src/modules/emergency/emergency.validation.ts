@@ -31,13 +31,7 @@ export const updateEmergencySchema = z.object({
 
 export const updateStatusSchema = z.object({
   body: z.object({
-    status: z.enum([
-      "pending",
-      "accepted",
-      "in_progress",
-      "completed",
-      "cancelled",
-    ]),
+    status: z.enum(["pending", "accepted", "in_progress", "completed", "cancelled"]),
   }),
 });
 

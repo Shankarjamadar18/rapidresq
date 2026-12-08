@@ -2,6 +2,7 @@ import { UserRepository } from "../users/user.repository";
 import { RegisterUserDto, LoginDto } from "./auth.types";
 import { generateToken } from "../../utils/jwt";
 import { comparePassword } from "../../utils/password";
+import { UserRole } from "../users/user.types";
 
 export class AuthService {
   private userRepository = new UserRepository();
@@ -19,7 +20,7 @@ export class AuthService {
       throw new Error("Phone number already exists");
     }
 
-    const user = await this.userRepository.create(data);
+    const user = await this.userRepository.create({ ...data, role: UserRole.CITIZEN });
 
     const token = generateToken({
       id: user._id.toString(),
@@ -35,6 +36,8 @@ export class AuthService {
         email: user.email,
         phone: user.phone,
         role: user.role,
+        responderApplicationStatus: user.responderApplicationStatus,
+        responderApplicationRejectionReason: user.responderApplication?.rejectionReason,
         isVerified: user.isVerified,
       },
     };
@@ -70,6 +73,8 @@ export class AuthService {
         email: user.email,
         phone: user.phone,
         role: user.role,
+        responderApplicationStatus: user.responderApplicationStatus,
+        responderApplicationRejectionReason: user.responderApplication?.rejectionReason,
         isVerified: user.isVerified,
       },
     };
@@ -89,6 +94,8 @@ export class AuthService {
       email: user.email,
       phone: user.phone,
       role: user.role,
+      responderApplicationStatus: user.responderApplicationStatus,
+      responderApplicationRejectionReason: user.responderApplication?.rejectionReason,
       profileImage: user.profileImage,
       isVerified: user.isVerified,
       isActive: user.isActive,

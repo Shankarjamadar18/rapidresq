@@ -8,8 +8,8 @@ RapidResQ is an intelligent emergency response and incident management platform.
 
 ## Users and core functionality
 
-- **Citizens:** register and authenticate, report emergencies with location and optional images, and follow incident status. The API supports citizen emergency creation and ownership-scoped reads; no citizen client is present in this repository.
-- **Responders:** receive assignments, see assigned emergencies, update lifecycle state, and maintain availability/location. A responder workspace foundation exists in the current web app; see project status for its scope and verification.
+- **Citizens:** register and authenticate, report emergencies with location and optional images, follow incident status, and apply to become a responder. Citizen emergency records are ownership-scoped; responder applications remain attached to the shared User record until Admin review.
+- **Responders:** approved responders receive assignments, see assigned emergencies, update lifecycle state, and maintain availability/location. Applicants remain citizens until an Admin approves the application; see project status for implementation and verification.
 - **Admins:** view operational summaries, inspect emergencies and timelines, coordinate manual or nearest-responder assignment, review responders, notifications, and export emergency data. The current Admin web interface implements many of these workflows.
 
 The product requirements are broader than the current implementation. Mobile applications, a complete citizen UI, live operational collaboration, and production deployment are not implied by the documentation descriptions.
@@ -36,13 +36,13 @@ The root `package.json` is project metadata and has no workspace scripts. App co
 
 ## Backend architecture
 
-The API mounts module routers under `/api/v1` in `apps/api/src/routes/index.ts`; `app.ts` also mounts health and Swagger UI. Modules use routes, middleware, controllers, services, repositories, models, validation, and types. Current modules include auth, users, emergency, responders, dashboard, notifications, and timeline. Authentication and validation are middleware concerns; MongoDB access uses Mongoose repositories/models.
+The API mounts module routers under `/api/v1` in `apps/api/src/routes/index.ts`; `app.ts` also mounts health and Swagger UI. Modules use routes, middleware, controllers, services, repositories, models, validation, and types. Current modules include auth, users, emergency, responders, dashboard, notifications, and timeline. Authentication and validation are middleware concerns; MongoDB access uses Mongoose repositories/models. Responder applications, status, reviewer, and decision note are stored on User; only Admin review can promote an applicant to responder.
 
 Use the actual route definitions and OpenAPI annotations as the current contract source. The maintained `docs/api/API_SPEC.md` is stale: it describes older `/incidents` paths and calls implemented endpoints planned. Do not infer live behavior from it without source verification.
 
 ## Frontend architecture
 
-`apps/admin` is the only frontend application. It uses React Router, Zustand auth state, an Axios API client with a JWT bearer-token interceptor, shared TypeScript API/data types, and CSS organized by pages/components. The same SPA has protected Admin routes and responder routes. There is no separate responder app or citizen app. The existing Admin layout should be preserved when extending responder functionality.
+`apps/admin` is the only frontend application. It uses React Router, Zustand auth state, an Axios API client with a JWT bearer-token interceptor, shared TypeScript API/data types, and CSS organized by pages/components. The same SPA has protected Admin routes and responder routes. There is no separate responder app or citizen app; both workspaces and the responder application flow share the React/Vite SPA. The existing Admin layout should be preserved when extending responder functionality.
 
 ## Database and emergency lifecycle
 
@@ -58,7 +58,7 @@ JSON responses generally use `{ success, message?, data? }`; errors use the proj
 
 ## Real-time and maps
 
-Socket.IO is initialized alongside the HTTP server from `apps/api/src/server.ts`. The current socket module only logs connection and disconnection; it does not yet implement authenticated rooms, event contracts, or frontend subscriptions. Keep Socket.IO as the selected real-time technology.
+Socket.IO is initialized alongside the HTTP server from `apps/api/src/server.ts`. Socket connections authenticate `handshake.auth.token` with the existing JWT verifier, then load the current User record. Missing/invalid/expired tokens, nonexistent or inactive users, and responders with an explicit non-approved application status are rejected. A typed identity containing the database user ID and role is attached to `socket.data`; client-supplied identity/role is ignored. Legacy responders without an application status retain the existing HTTP authorization compatibility behavior. Authenticated sockets join only a server-derived `user:<id>` room; Admins also join `role:admin`. No client room-join event exists. Emergency events use the typed contracts in `apps/api/src/core/socket/socket.ts` and are delivered to Admins plus the reporter and/or assigned responder IDs authorized by the persisted operation. Event payloads contain only emergency ID, status, category, priority, and timestamp. The Admin/responder/citizen SPA now has one shared Socket.IO client, authenticates with the stored JWT after auth bootstrap, disconnects on logout, and subscribes to all seven event contracts to refresh authorized REST data and show workspace feedback. Build/lint are verified; browser delivery and account-revocation during a live connection have not been tested. Keep Socket.IO as the selected real-time technology.
 
 The Admin frontend has a Google Maps component and emergency/responder marker components using `@vis.gl/react-google-maps`, gated by `VITE_GOOGLE_MAPS_API_KEY`. The current Admin dashboard renders the map without passing live records. Do not claim live map tracking is complete until data flow and browser behavior are verified.
 

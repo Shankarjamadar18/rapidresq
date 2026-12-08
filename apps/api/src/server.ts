@@ -5,7 +5,7 @@ import {
   connectDatabase,
   disconnectDatabase,
 } from "./core/database/mongodb";
-import { generateToken, verifyToken } from "./utils/jwt";
+import { initializeSocket } from "./core/socket/socket";
 
 const PORT = env.PORT;
 
@@ -15,10 +15,12 @@ const startServer = async () => {
  
 
   const server = app.listen(PORT, () => {
-    logger.info(
-      `🚀 RapidResQ API is running on http://localhost:${PORT}`
-    );
-  });
+  initializeSocket(server);
+
+  logger.info(
+    `🚀 RapidResQ API is running on http://localhost:${PORT}`
+  );
+});
 
   const shutdown = async () => {
     logger.info("🛑 Shutting down server...");

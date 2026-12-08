@@ -1,15 +1,74 @@
 import { Router } from "express";
 import { ResponderController } from "./responder.controller";
 import { authenticate } from "../../middleware/auth.middleware";
+import { authorize } from "../../middleware/authorize.middleware";
+import type { AuthRequest } from "../../middleware/auth.middleware";
+import type { Response, NextFunction } from "express";
+import { getRouteParam } from "../../utils/request";
 import { validate } from "../../middleware/validate";
 import { logger } from "../../core/logger/logger";
 import {
+  rejectResponderApplicationSchema,
+  responderApplicationIdSchema,
+  submitResponderApplicationSchema,
   updateAvailabilitySchema,
   updateLocationSchema,
 } from "./responder.validation";
 
 const router = Router();
 const controller = new ResponderController();
+
+const authorizeResponderOwner = (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction
+) => {
+  if (!req.user) {
+    return res.status(401).json({ success: false, message: "Unauthorized" });
+  }
+
+  const isAdmin = req.user.role === "admin";
+  const isOwner =
+    req.user.role === "responder" &&
+    req.user._id.toString() === getRouteParam(req, "id");
+
+  if (!isAdmin && !isOwner) {
+    return res.status(403).json({ success: false, message: "Forbidden" });
+  }
+
+  next();
+};
+
+router.post(
+  "/applications",
+  authenticate,
+  authorize("citizen"),
+  validate(submitResponderApplicationSchema),
+  controller.submitApplication.bind(controller),
+);
+
+router.get(
+  "/applications",
+  authenticate,
+  authorize("admin"),
+  controller.getPendingApplications.bind(controller),
+);
+
+router.patch(
+  "/applications/:id/approve",
+  authenticate,
+  authorize("admin"),
+  validate(responderApplicationIdSchema),
+  controller.approveApplication.bind(controller),
+);
+
+router.patch(
+  "/applications/:id/reject",
+  authenticate,
+  authorize("admin"),
+  validate(rejectResponderApplicationSchema),
+  controller.rejectApplication.bind(controller),
+);
 
 /**
  * @swagger
@@ -58,6 +117,7 @@ const controller = new ResponderController();
 router.get(
   "/",
   authenticate,
+  authorize("admin"),
   controller.getAll.bind(controller)
 );
 
@@ -110,6 +170,7 @@ router.get(
 router.get(
   "/nearby",
   authenticate,
+  authorize("admin", "responder"),
   controller.nearby.bind(controller)
 );
 
@@ -151,6 +212,8 @@ router.get(
 router.get(
   "/:id",
   authenticate,
+  authorize("admin", "responder"),
+  authorizeResponderOwner,
   controller.getById.bind(controller)
 );
 
@@ -202,6 +265,8 @@ router.get(
 router.patch(
   "/:id/availability",
   authenticate,
+  authorize("admin", "responder"),
+  authorizeResponderOwner,
   validate(updateAvailabilitySchema),
   controller.updateAvailability.bind(controller)
 );
@@ -258,6 +323,8 @@ router.patch(
 router.patch(
   "/:id/location",
   authenticate,
+  authorize("admin", "responder"),
+  authorizeResponderOwner,
   validate(updateLocationSchema),
   controller.updateLocation.bind(controller)
 );

@@ -2,6 +2,8 @@ import { Request, Response } from "express";
 import { EmergencyService } from "./emergency.service";
 import { convertToCSV } from "../../utils/csv";
 import { asyncHandler } from "../../middleware/asyncHandler";
+import { getRouteParam } from "../../utils/request";
+import type { AuthRequest } from "../../middleware/auth.middleware";
 
 const service = new EmergencyService();
 
@@ -20,8 +22,8 @@ export class EmergencyController {
   });
 
 
-  start = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.startEmergency(req.params.id);
+  start = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const emergency = await service.startEmergency(getRouteParam(req, "id"), req.user!._id.toString());
 
     if (!emergency) {
       return res.status(404).json({
@@ -37,8 +39,8 @@ export class EmergencyController {
     });
   });
 
-  completeEmergency = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.completeEmergency(req.params.id);
+  completeEmergency = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const emergency = await service.completeEmergency(getRouteParam(req, "id"), req.user!._id.toString());
 
     if (!emergency) {
       return res.status(404).json({
@@ -55,8 +57,8 @@ export class EmergencyController {
   });
 
 
-  rejectEmergency = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.rejectEmergency(req.params.id);
+  rejectEmergency = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const emergency = await service.rejectEmergency(getRouteParam(req, "id"), req.user!._id.toString());
 
     if (!emergency) {
       return res.status(404).json({
@@ -72,8 +74,8 @@ export class EmergencyController {
     });
   });
 
-  cancel = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.cancelEmergency(req.params.id);
+  cancel = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const emergency = await service.cancelEmergency(getRouteParam(req, "id"), req.user!._id.toString(), req.user!.role);
 
     if (!emergency) {
       return res.status(404).json({
@@ -90,7 +92,7 @@ export class EmergencyController {
   });
 
   autoAssign = asyncHandler(async (req: Request, res: Response) => {
-    const result = await service.assignNearestResponder(req.params.id);
+    const result = await service.assignNearestResponder(getRouteParam(req, "id"));
 
     return res.status(200).json({
       success: true,
@@ -109,7 +111,7 @@ export class EmergencyController {
   });
 
   getByStatus = asyncHandler(async (req: Request, res: Response) => {
-    const emergencies = await service.getByStatus(req.params.status);
+    const emergencies = await service.getByStatus(getRouteParam(req, "status"));
 
     return res.status(200).json({
       success: true,
@@ -137,10 +139,10 @@ export class EmergencyController {
     });
   });
 
-  create = asyncHandler(async (req: any, res: Response) => {
+  create = asyncHandler(async (req: AuthRequest, res: Response) => {
     const emergency = await service.createEmergency({
       ...req.body,
-      reportedBy: req.user.id,
+      reportedBy: req.user!._id,
     });
 
     return res.status(201).json({
@@ -150,17 +152,21 @@ export class EmergencyController {
     });
   });
 
-  getAll = asyncHandler(async (req: Request, res: Response) => {
+  getAll = asyncHandler(async (req: AuthRequest, res: Response) => {
   const emergencies =
-    await service.getAllEmergencies(req.query);
+    await service.getAllEmergencies(req.query, req.user!._id.toString(), req.user!.role);
 
   return res.status(200).json({
     success: true,
     data: emergencies,
   });
 });
-  getById = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.getEmergency(req.params.id);
+  getById = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const emergency = await service.getEmergencyForUser(
+      getRouteParam(req, "id"),
+      req.user!._id.toString(),
+      req.user!.role
+    );
 
     if (!emergency) {
       return res.status(404).json({
@@ -176,7 +182,7 @@ export class EmergencyController {
   });
 
   update = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.updateEmergency(req.params.id, req.body);
+    const emergency = await service.updateEmergency(getRouteParam(req, "id"), req.body);
 
     if (!emergency) {
       return res.status(404).json({
@@ -193,7 +199,7 @@ export class EmergencyController {
   });
 
   delete = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.deleteEmergency(req.params.id);
+    const emergency = await service.deleteEmergency(getRouteParam(req, "id"));
 
     if (!emergency) {
       return res.status(404).json({
@@ -208,8 +214,8 @@ export class EmergencyController {
     });
   });
 
-  acceptEmergency = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.acceptEmergency(req.params.id);
+  acceptEmergency = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const emergency = await service.acceptEmergency(getRouteParam(req, "id"), req.user!._id.toString());
 
     if (!emergency) {
       return res.status(404).json({
@@ -226,7 +232,7 @@ export class EmergencyController {
   });
 
   updateStatus = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.updateStatus(req.params.id, req.body.status);
+    const emergency = await service.updateStatus(getRouteParam(req, "id"), req.body.status);
 
     if (!emergency) {
       return res.status(404).json({
@@ -243,19 +249,15 @@ export class EmergencyController {
   });
 
   assignResponder = asyncHandler(async (req: Request, res: Response) => {
-    const emergency = await service.assignResponder(req.params.id, req.body.responderId);
-
-    if (!emergency) {
-      return res.status(404).json({
-        success: false,
-        message: "Emergency not found",
-      });
-    }
+    const result = await service.assignResponder(
+      getRouteParam(req, "id"),
+      req.body.responderId
+    );
 
     return res.status(200).json({
       success: true,
       message: "Responder assigned successfully",
-      data: emergency,
+      data: result,
     });
   });
 

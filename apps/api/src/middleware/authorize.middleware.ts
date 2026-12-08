@@ -22,5 +22,16 @@ export const authorize =
       });
     }
 
+    if (
+      req.user.role === "responder" &&
+      req.user.responderApplicationStatus !== undefined &&
+      req.user.responderApplicationStatus !== "approved"
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "Responder application approval is required",
+      });
+    }
+
     next();
   };

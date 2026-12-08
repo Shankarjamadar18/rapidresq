@@ -3,10 +3,10 @@ import { AppError } from "../core/errors/AppError";
 import { logger } from "../core/logger/logger";
 
 export function errorHandler(
-  err: any,
+  err: unknown,
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ) {
   logger.error(err);
 

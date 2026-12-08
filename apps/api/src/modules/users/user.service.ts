@@ -7,7 +7,7 @@ export class UserService {
     return this.repository.findByEmail(email);
   }
 
-  async createUser(data: any) {
+  async createUser(data: Record<string, unknown>) {
     return this.repository.create(data);
   }
 

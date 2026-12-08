@@ -4,7 +4,7 @@ export type EmergencyStatus =
   | "pending"
   | "accepted"
   | "in_progress"
-  | "resolved"
+  | "completed"
   | "cancelled";
 
 export type EmergencyCategory =
@@ -23,6 +23,7 @@ export interface IEmergency extends Document {
   priority: number;
   reportedBy: Types.ObjectId;
   assignedResponder?: Types.ObjectId;
+  completedAt?: Date;
   location: {
     type: "Point";
     coordinates: [number, number];

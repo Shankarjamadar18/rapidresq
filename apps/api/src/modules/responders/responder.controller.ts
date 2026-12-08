@@ -1,10 +1,52 @@
 import { Request, Response } from "express";
 import { ResponderService } from "./responder.service";
+import { publishResponderLocationEvent } from "../../core/socket/socket";
 import { asyncHandler } from "../../middleware/asyncHandler";
+import { getRouteParam } from "../../utils/request";
+import type { AuthRequest } from "../../middleware/auth.middleware";
 
 const service = new ResponderService();
 
 export class ResponderController {
+  submitApplication = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const application = await service.submitApplication(req.user!._id.toString(), req.body);
+    return res.status(201).json({
+      success: true,
+      message: "Responder application submitted for admin review",
+      data: application,
+    });
+  });
+
+  getPendingApplications = asyncHandler(async (_req: Request, res: Response) => {
+    const applications = await service.getPendingApplications();
+    return res.status(200).json({ success: true, data: applications });
+  });
+
+  approveApplication = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const responder = await service.approveApplication(
+      getRouteParam(req, "id"),
+      req.user!._id.toString(),
+    );
+    return res.status(200).json({
+      success: true,
+      message: "Responder application approved",
+      data: responder,
+    });
+  });
+
+  rejectApplication = asyncHandler(async (req: AuthRequest, res: Response) => {
+    const responder = await service.rejectApplication(
+      getRouteParam(req, "id"),
+      req.user!._id.toString(),
+      req.body.reason,
+    );
+    return res.status(200).json({
+      success: true,
+      message: "Responder application rejected",
+      data: responder,
+    });
+  });
+
   getAll = asyncHandler(async (_req: Request, res: Response) => {
     const responders = await service.getAllResponders();
 
@@ -15,7 +57,7 @@ export class ResponderController {
   });
 
   getById = asyncHandler(async (req: Request, res: Response) => {
-    const responder = await service.getResponder(req.params.id);
+    const responder = await service.getResponder(getRouteParam(req, "id"));
 
     if (!responder) {
       return res.status(404).json({
@@ -32,7 +74,7 @@ export class ResponderController {
 
   updateAvailability = asyncHandler(async (req: Request, res: Response) => {
     const responder = await service.updateAvailability(
-      req.params.id,
+      getRouteParam(req, "id"),
       req.body.availability
     );
 
@@ -75,7 +117,7 @@ export class ResponderController {
     }
 
     const responder = await service.updateLocation(
-      req.params.id,
+      getRouteParam(req, "id"),
       latitude,
       longitude
     );
@@ -86,6 +128,8 @@ export class ResponderController {
         message: "Responder not found",
       });
     }
+
+    publishResponderLocationEvent(getRouteParam(req, "id"));
 
     return res.status(200).json({
       success: true,

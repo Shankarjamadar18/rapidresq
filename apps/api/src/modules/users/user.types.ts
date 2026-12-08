@@ -9,6 +9,20 @@ export enum UserRole {
   ADMIN = 'admin',
 }
 
+export type ResponderApplicationStatus = "pending" | "approved" | "rejected";
+
+export interface ResponderApplicationDetails {
+  organization: string;
+  experienceYears: number;
+  qualifications: string;
+  serviceArea: string;
+  motivation: string;
+  submittedAt: Date;
+  reviewedAt?: Date;
+  reviewedBy?: Types.ObjectId;
+  rejectionReason?: string;
+}
+
 /**
  * User document interface
  */
@@ -24,6 +38,17 @@ export interface IUser extends Document {
   password: string;
 
   role: UserRole;
+
+  responderApplicationStatus?: ResponderApplicationStatus;
+
+  responderApplication?: ResponderApplicationDetails;
+
+  availability: "available" | "busy" | "offline";
+
+  location: {
+    type: "Point";
+    coordinates: [number, number];
+  };
 
   profileImage?: string;
 

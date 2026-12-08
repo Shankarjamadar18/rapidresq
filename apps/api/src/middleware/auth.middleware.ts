@@ -1,11 +1,12 @@
 import { Request, Response, NextFunction } from "express";
 import { verifyToken } from "../utils/jwt";
 import { UserRepository } from "../modules/users/user.repository";
+import type { IUser } from "../modules/users/user.types";
 
 const userRepository = new UserRepository();
 
 export interface AuthRequest extends Request {
-  user?: any;
+  user?: IUser;
 }
 
 export const authenticate = async (

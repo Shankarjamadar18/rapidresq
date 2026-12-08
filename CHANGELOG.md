@@ -42,3 +42,28 @@ Release Date: August 2026
 - API Documentation
 - Architecture Documents
 - Project Milestones
+## v0.2.0 - RapidResQ Full-Stack Emergency Coordination
+
+### Added
+- Citizen registration, login, emergency reporting, history, and details.
+- Admin dashboard, emergency management, manual/auto responder assignment, responder review, notifications, timeline, and export.
+- Responder workspace with assigned emergency lifecycle actions.
+- Socket.IO authentication, typed emergency events, and frontend subscriptions.
+- Responder location updates and Admin map synchronization.
+- Google Maps integration with emergency and responder markers.
+- Automated backend integration/security tests.
+- Frontend Vitest test foundation and focused workflow tests.
+- ESLint 9 flat configuration for the API.
+
+### Verified
+- Backend integration tests: 25/25.
+- Frontend tests: 26/26.
+- API and Admin production builds pass.
+- API and Admin lint pass.
+- Manual browser verification of core emergency lifecycle across Citizen, Admin, and Responder.
+
+### Pending
+- Browser E2E automation.
+- Full map interaction browser verification.
+- Notification UI browser verification.
+- Production deployment and CI/CD configuration.

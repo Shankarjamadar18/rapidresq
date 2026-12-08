@@ -1,4 +1,5 @@
 import { NotificationRepository } from "./notification.repository";
+import { publishNotificationEvent } from "../../core/socket/socket";
 import { NotificationType } from "./notification.types";
 
 export class NotificationService {
@@ -10,12 +11,22 @@ export class NotificationService {
     message: string,
     type: NotificationType
   ) {
-    return this.repository.create(
+    const notification = await this.repository.create(
       recipient,
       title,
       message,
       type
     );
+
+    publishNotificationEvent(recipient, {
+      notificationId: notification._id.toString(),
+      title: notification.title,
+      message: notification.message,
+      type: notification.type,
+      occurredAt: new Date().toISOString(),
+    });
+
+    return notification;
   }
 
   async getNotifications(userId: string) {

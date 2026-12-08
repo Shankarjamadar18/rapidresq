@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import type { AuthRequest } from "../../middleware/auth.middleware";
 import { AuthService } from "./auth.service";
 import { asyncHandler } from "../../middleware/asyncHandler";
 
@@ -52,8 +53,8 @@ export class AuthController {
     });
   });
 
-  me = asyncHandler(async (req: any, res: Response) => {
-    return this.handleRequest(res, () => authService.me(req.user._id), {
+  me = asyncHandler(async (req: AuthRequest, res: Response) => {
+    return this.handleRequest(res, () => authService.me(req.user!._id.toString()), {
       successStatus: 200,
       errorStatus: 404,
       errorMessage: "Failed",
